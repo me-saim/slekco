@@ -9,8 +9,6 @@ import { DatabaseSetup } from "@/components/layout/DatabaseSetup";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getBrands, getCategories, getFeaturedProducts } from "@/lib/queries";
 
-export const revalidate = 60;
-
 export default async function HomePage() {
   if (!isDatabaseConfigured()) {
     return <DatabaseSetup />;

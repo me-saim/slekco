@@ -2,6 +2,8 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 
+export const dynamic = "force-dynamic";
+
 export default function StoreLayout({
   children,
 }: {
