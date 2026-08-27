@@ -2,9 +2,11 @@
 
 import { Badge } from "@/components/ui/badge";
 import { buttonClassName } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/safe-image";
 import { StarRating } from "@/components/ui/star-rating";
 import { formatPrice } from "@/lib/format";
 import type { ProductWithRelations } from "@/lib/queries";
+import { catalogueImage } from "@/lib/images";
 import { discountPercent } from "@/lib/utils";
 import { useCartStore } from "@/store/cart-store";
 import { ShoppingBag } from "lucide-react";
@@ -25,7 +27,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
       slug: product.slug,
       name: product.name,
       brand: product.brand.name,
-      image: product.image,
+      image: catalogueImage(product.image),
       price: product.price,
       originalPrice: product.originalPrice,
       stock: product.stock,
@@ -39,8 +41,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
         href={`/products/${product.slug}`}
         className="relative overflow-hidden rounded-2xl bg-surface"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SafeImage
           src={product.image}
           alt={product.name}
           className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.04]"

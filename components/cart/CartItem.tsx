@@ -1,6 +1,7 @@
 "use client";
 
 import { QuantitySelector } from "@/components/ui/quantity-selector";
+import { SafeImage } from "@/components/ui/safe-image";
 import { formatPrice } from "@/lib/format";
 import { useCartStore } from "@/store/cart-store";
 import type { CartItem as CartItemType } from "@/types";
@@ -18,8 +19,7 @@ export function CartItem({ item }: { item: CartItemType }) {
         href={`/products/${item.slug}`}
         className="h-28 w-24 shrink-0 overflow-hidden rounded-2xl bg-surface sm:h-32 sm:w-28"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+        <SafeImage src={item.image} alt={item.name} className="h-full w-full object-cover" />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">

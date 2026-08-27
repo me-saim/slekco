@@ -3,6 +3,7 @@
 import { buttonClassName } from "@/components/ui/button";
 import { QuantitySelector } from "@/components/ui/quantity-selector";
 import type { ProductWithRelations } from "@/lib/queries";
+import { catalogueImage } from "@/lib/images";
 import { useCartStore } from "@/store/cart-store";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -18,7 +19,7 @@ export function AddToCartActions({ product }: { product: ProductWithRelations })
     slug: product.slug,
     name: product.name,
     brand: product.brand.name,
-    image: product.image,
+    image: catalogueImage(product.image),
     price: product.price,
     originalPrice: product.originalPrice,
     stock: product.stock,

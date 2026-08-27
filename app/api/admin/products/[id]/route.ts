@@ -3,6 +3,7 @@ import { writeAudit } from "@/lib/admin/audit";
 import { uniqueSlug } from "@/lib/admin/helpers";
 import { requireAdminApi } from "@/lib/auth/guard";
 import { prisma } from "@/lib/prisma";
+import { catalogueImage } from "@/lib/images";
 import { productWriteSchema } from "@/lib/validations";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -51,8 +52,8 @@ export async function PATCH(request: Request, ctx: Ctx) {
         price: data.price,
         originalPrice: Math.max(data.originalPrice, data.price),
         stock: data.stock,
-        image: data.image,
-        images: data.images.length ? data.images : [data.image],
+        image: catalogueImage(data.image),
+        images: (data.images.length ? data.images : [data.image]).map(catalogueImage),
         featured: data.featured,
         categoryId: data.categoryId,
         brandId: data.brandId,

@@ -22,6 +22,7 @@ export function ResourceTable<T extends { id: string }>({
   onCreate,
   createLabel = "New",
   toolbar,
+  rowActions,
 }: {
   endpoint: string;
   columns: Column<T>[];
@@ -31,6 +32,7 @@ export function ResourceTable<T extends { id: string }>({
   onCreate?: () => void;
   createLabel?: string;
   toolbar?: React.ReactNode;
+  rowActions?: (row: T) => React.ReactNode;
 }) {
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
@@ -79,6 +81,8 @@ export function ResourceTable<T extends { id: string }>({
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
   const pages = Math.max(1, Math.ceil(total / (data?.pageSize ?? 20)));
+  const colSpan =
+    columns.length + (bulkDeleteEndpoint ? 1 : 0) + (rowActions ? 1 : 0);
 
   async function bulkDelete() {
     if (!bulkDeleteEndpoint) return;
@@ -143,7 +147,7 @@ export function ResourceTable<T extends { id: string }>({
         </p>
       ) : (
         <div className="overflow-x-auto rounded-3xl border border-border bg-surface">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <table className="w-full min-w-[880px] text-left text-sm">
             <thead className="border-b border-border text-xs uppercase tracking-wider text-muted">
               <tr>
                 {bulkDeleteEndpoint ? (
@@ -163,21 +167,23 @@ export function ResourceTable<T extends { id: string }>({
                     {column.header}
                   </th>
                 ))}
+                {rowActions ? (
+                  <th className="sticky right-0 bg-surface px-4 py-3 text-right font-medium shadow-[-12px_0_12px_-12px_rgba(22,20,17,0.18)]">
+                    Actions
+                  </th>
+                ) : null}
               </tr>
             </thead>
             <tbody>
               {items.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={columns.length + (bulkDeleteEndpoint ? 1 : 0)}
-                    className="px-4 py-16 text-center text-muted"
-                  >
+                  <td colSpan={colSpan} className="px-4 py-16 text-center text-muted">
                     No records found.
                   </td>
                 </tr>
               ) : (
                 items.map((row) => (
-                  <tr key={row.id} className="border-t border-border/70 hover:bg-background/70">
+                  <tr key={row.id} className="group border-t border-border/70 hover:bg-background/70">
                     {bulkDeleteEndpoint ? (
                       <td className="px-4 py-3">
                         <input
@@ -199,6 +205,11 @@ export function ResourceTable<T extends { id: string }>({
                         {column.render(row)}
                       </td>
                     ))}
+                    {rowActions ? (
+                      <td className="sticky right-0 bg-surface px-4 py-3 text-right whitespace-nowrap shadow-[-12px_0_12px_-12px_rgba(22,20,17,0.18)] group-hover:bg-background/70">
+                        {rowActions(row)}
+                      </td>
+                    ) : null}
                   </tr>
                 ))
               )}

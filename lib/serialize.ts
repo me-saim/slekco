@@ -1,4 +1,5 @@
 import type { ProductWithRelations } from "@/lib/queries";
+import { catalogueImage } from "@/lib/images";
 import { discountPercent } from "@/lib/utils";
 
 export function serializeProduct(product: ProductWithRelations) {
@@ -13,8 +14,8 @@ export function serializeProduct(product: ProductWithRelations) {
     originalPrice: product.originalPrice,
     discountPercent: discountPercent(product.price, product.originalPrice),
     stock: product.stock,
-    image: product.image,
-    images: product.images,
+    image: catalogueImage(product.image),
+    images: product.images.map(catalogueImage),
     rating: product.rating,
     reviewCount: product.reviewCount,
     featured: product.featured,

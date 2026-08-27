@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/container";
+import { SafeImage } from "@/components/ui/safe-image";
 import type { getCategories } from "@/lib/queries";
 import Link from "next/link";
 
@@ -26,8 +27,7 @@ export function CategorySection({ categories }: { categories: Category[] }) {
               href={`/products?category=${category.slug}`}
               className="group relative overflow-hidden rounded-3xl"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <SafeImage
                 src={category.image}
                 alt={category.name}
                 className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105"

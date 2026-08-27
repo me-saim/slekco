@@ -3,6 +3,7 @@ import { writeAudit } from "@/lib/admin/audit";
 import { uniqueSlug } from "@/lib/admin/helpers";
 import { requireAdminApi } from "@/lib/auth/guard";
 import { prisma } from "@/lib/prisma";
+import { catalogueImage } from "@/lib/images";
 import { productWriteSchema } from "@/lib/validations";
 import { Prisma } from "@prisma/client";
 
@@ -28,7 +29,7 @@ export async function GET(request: Request) {
     if (categoryId) where.categoryId = categoryId;
     if (brandId) where.brandId = brandId;
 
-    const [items, total] = await Promise.all([
+    const [rows, total] = await Promise.all([
       prisma.product.findMany({
         where,
         include: { category: true, brand: true },
@@ -38,6 +39,12 @@ export async function GET(request: Request) {
       }),
       prisma.product.count({ where }),
     ]);
+
+    const items = rows.map((product) => ({
+      ...product,
+      image: catalogueImage(product.image),
+      images: product.images.map(catalogueImage),
+    }));
 
     return ok({ items, total, page, pageSize });
   } catch (error) {
@@ -72,8 +79,8 @@ export async function POST(request: Request) {
         price: data.price,
         originalPrice: Math.max(data.originalPrice, data.price),
         stock: data.stock,
-        image: data.image,
-        images: data.images.length ? data.images : [data.image],
+        image: catalogueImage(data.image),
+        images: (data.images.length ? data.images : [data.image]).map(catalogueImage),
         featured: data.featured,
         categoryId: data.categoryId,
         brandId: data.brandId,

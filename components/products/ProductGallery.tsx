@@ -1,5 +1,6 @@
 "use client";
 
+import { SafeImage } from "@/components/ui/safe-image";
 import { useState } from "react";
 
 export function ProductGallery({
@@ -18,12 +19,7 @@ export function ProductGallery({
   return (
     <div>
       <div className="overflow-hidden rounded-3xl bg-surface">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={current}
-          alt={name}
-          className="aspect-square w-full object-cover"
-        />
+        <SafeImage src={current} alt={name} className="aspect-square w-full object-cover" />
       </div>
       {gallery.length > 1 ? (
         <div className="mt-3 grid grid-cols-4 gap-2">
@@ -36,8 +32,7 @@ export function ProductGallery({
                 index === active ? "border-primary" : "border-transparent"
               }`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt="" className="aspect-square w-full object-cover" />
+              <SafeImage src={image} alt="" className="aspect-square w-full object-cover" />
             </button>
           ))}
         </div>

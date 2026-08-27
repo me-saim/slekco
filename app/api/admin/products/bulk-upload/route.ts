@@ -4,6 +4,7 @@ import { parseCsv, PRODUCT_CSV_HEADERS } from "@/lib/admin/csv";
 import { uniqueSlug } from "@/lib/admin/helpers";
 import { requireAdminApi } from "@/lib/auth/guard";
 import { prisma } from "@/lib/prisma";
+import { catalogueImage } from "@/lib/images";
 
 const MAX_BYTES = 1024 * 1024;
 const MAX_ROWS = 200;
@@ -75,8 +76,8 @@ export async function POST(request: Request) {
             price: Math.round(price),
             originalPrice: Math.round(Math.max(originalPrice, price)),
             stock: Math.max(0, Math.round(stock)),
-            image: row.image,
-            images: extraImages.length ? extraImages : [row.image],
+            image: catalogueImage(row.image),
+            images: (extraImages.length ? extraImages : [row.image]).map(catalogueImage),
             categoryId: category.id,
             brandId: brand.id,
             featured: ["true", "1", "yes"].includes(row.featured.toLowerCase()),

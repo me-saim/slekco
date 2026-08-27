@@ -1,4 +1,5 @@
 import { ProductForm } from "@/components/admin/ProductForm";
+import { buttonClassName } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,10 +21,22 @@ export default async function EditProductPage({
 
   return (
     <div>
-      <Link href="/admin/products" className="text-sm text-muted hover:text-primary">
-        ← Products
-      </Link>
-      <h1 className="mt-3 mb-6 font-display text-4xl">Edit product</h1>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <Link href="/admin/products" className="text-sm text-muted hover:text-primary">
+            ← Products
+          </Link>
+          <h1 className="mt-3 font-display text-4xl">Edit product</h1>
+        </div>
+        <Link
+          href={`/products/${product.slug}`}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonClassName({ variant: "outline", size: "sm" })}
+        >
+          View on storefront
+        </Link>
+      </div>
       <ProductForm
         categories={categories}
         brands={brands}
